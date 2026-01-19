@@ -24,7 +24,7 @@ const tools: Tool[] = [
     icon: <Database className="w-4 h-4" />,
     description: "Search your stored documents",
     colorClass: "bg-purple-500",
-    colorHex: "#a855f7",
+    colorHex: "#1f9670",
   },
   {
     id: "mistralmind",
@@ -32,7 +32,7 @@ const tools: Tool[] = [
     icon: <Brain className="w-4 h-4" />,
     description: "Pure AI reasoning power",
     colorClass: "bg-emerald-500",
-    colorHex: "#10b981",
+    colorHex: "#0dad55",
   },
 ];
 

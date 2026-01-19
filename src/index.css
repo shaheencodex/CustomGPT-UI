@@ -3,8 +3,58 @@
 html,
 body {
   height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background-color: #09090b; /* zinc-950 */
+  background-color: #0a1628;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.animate-bg-gradient::before,
+.animate-bg-gradient::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.animate-bg-gradient::before {
+  background: linear-gradient(135deg, #0b62f6, #00976d);
+  top: -250px;
+  left: -250px;
+  animation: float1 20s ease-in-out infinite;
+}
+
+.animate-bg-gradient::after {
+  background: linear-gradient(225deg, #00a444, #0b62f6);
+  bottom: -250px;
+  right: -250px;
+  animation: float2 25s ease-in-out infinite;
+}
+
+.animate-bg-gradient > * {
+  position: relative;
+  z-index: 1;
 }

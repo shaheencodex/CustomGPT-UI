@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Sidebar from "./Sidebar";
 import ChatHeader from "./ChatHeader";
 import ChatMessages from "./ChatMessages";
 import ChatInput from "./ChatInput";
@@ -17,19 +18,25 @@ const ChatLayout = () => {
   const [selectedTool, setSelectedTool] = useState("memoryvault");
 
   return (
-    <div className="flex flex-col h-screen bg-white dark:bg-zinc-950">
-      {/* Header Bar */}
-      <ChatHeader />
+    <div className="flex h-screen bg-white dark:bg-zinc-950">
+      {/* Sidebar (260px) */}
+      <Sidebar />
 
-      {/* Messages Area */}
-      <ChatMessages messages={messages} />
+      {/* Main Chat Area */}
+      <div className="flex-1 flex flex-col animate-bg-gradient">
+        {/* Header Bar */}
+        <ChatHeader />
 
-      {/* Input Area */}
-      <ChatInput
-        selectedTool={selectedTool}
-        setSelectedTool={setSelectedTool}
-        onSendMessage={(msg) => setMessages([...messages, msg])}
-      />
+        {/* Messages Area (Scrollable) */}
+        <ChatMessages messages={messages} />
+
+        {/* Input Area */}
+        <ChatInput
+          selectedTool={selectedTool}
+          setSelectedTool={setSelectedTool}
+          onSendMessage={(msg) => setMessages([...messages, msg])}
+        />
+      </div>
     </div>
   );
 };
