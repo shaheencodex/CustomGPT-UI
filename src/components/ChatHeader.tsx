@@ -1,11 +1,6 @@
-import { Moon, Sun, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 
-interface ChatHeaderProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-}
-
-const ChatHeader = ({ isDark, onToggleTheme }: ChatHeaderProps) => {
+const ChatHeader = () => {
   return (
     <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-300">
       <div className="flex items-center gap-3">
@@ -15,18 +10,6 @@ const ChatHeader = ({ isDark, onToggleTheme }: ChatHeaderProps) => {
       </div>
 
       <div className="flex items-center gap-2">
-        <button
-          onClick={onToggleTheme}
-          className="p-2.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 hover:scale-105 active:scale-95"
-          aria-label="Toggle theme"
-        >
-          {isDark ? (
-            <Sun className="w-5 h-5 text-amber-500" />
-          ) : (
-            <Moon className="w-5 h-5 text-indigo-600" />
-          )}
-        </button>
-
         <button
           className="p-2.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 hover:scale-105 active:scale-95"
           aria-label="Settings"

@@ -1,31 +1,24 @@
 @import "tailwindcss";
 
-html {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
+/* Base layout */
 html,
-body {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
+body,
 #root {
   height: 100%;
   width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
+/* Base body */
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
 }
-/* Custom Scrollbar */
+
+/* =========================
+   Custom Scrollbar
+========================= */
 .custom-scrollbar::-webkit-scrollbar {
   width: 8px;
 }
@@ -35,41 +28,77 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 4px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
 }
 
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================
+   Animated Gradient Background
+========================= */
+.animate-bg-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🌞 LIGHT MODE → NO GRADIENT */
 .animate-bg-gradient::before,
 .animate-bg-gradient::after {
+  content: none;
+}
+
+/* 🌙 DARK MODE → GRADIENT ENABLED */
+.dark .animate-bg-gradient::before,
+.dark .animate-bg-gradient::after {
   content: "";
   position: absolute;
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.3;
+  filter: blur(90px);
+  opacity: 0.35;
   z-index: 0;
 }
 
-.animate-bg-gradient::before {
+/* Dark gradients */
+.dark .animate-bg-gradient::before {
   background: linear-gradient(135deg, #0b62f6, #00976d);
   top: -250px;
   left: -250px;
-  animation: float1 20s ease-in-out infinite;
 }
 
-.animate-bg-gradient::after {
+.dark .animate-bg-gradient::after {
   background: linear-gradient(225deg, #00a444, #0b62f6);
   bottom: -250px;
   right: -250px;
-  animation: float2 25s ease-in-out infinite;
 }
 
+/* Keep content above gradient */
 .animate-bg-gradient > * {
   position: relative;
   z-index: 1;
+}
+
+/* Smooth theme transition */
+html {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+* {
+  transition-property: background-color, color, border-color, fill, stroke;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
 }
