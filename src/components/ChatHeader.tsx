@@ -2,19 +2,19 @@ import { Settings } from "lucide-react";
 
 const ChatHeader = () => {
   return (
-    <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-300">
+    <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950 transition-colors duration-300">
       <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-blue-500 mb-2 transition-colors duration-300">
+        <h1 className="text-2xl font-semibold text-blue-500 dark:text-blue-500 mb-2 transition-colors duration-300">
           AI Assistant
         </h1>
       </div>
 
       <div className="flex items-center gap-2">
         <button
-          className="p-2.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 hover:scale-105 active:scale-95"
+          className="p-2.5 rounded-lg hover:bg-zinc-800 transition-all duration-200 hover:scale-105 active:scale-95"
           aria-label="Settings"
         >
-          <Settings className="w-5 h-5 text-zinc-600 dark:text-zinc-400 hover:rotate-90 transition-transform duration-300" />
+          <Settings className="w-5 h-5 text-zinc-400 hover:rotate-90 transition-transform duration-300" />
         </button>
       </div>
     </header>

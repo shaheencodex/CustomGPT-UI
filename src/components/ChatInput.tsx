@@ -60,7 +60,7 @@ const ChatInput = ({
   };
 
   return (
-    <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4">
+    <div className="border-t border-zinc-800 bg-zinc-950 p-4">
       <div className="max-w-4xl mx-auto">
         {/* Tool Selector */}
         <ToolSelector
@@ -69,10 +69,10 @@ const ChatInput = ({
         />
 
         {/* Input Box */}
-        <div className="flex items-end gap-3 p-4 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 focus-within:border-purple-500 dark:focus-within:border-purple-500 transition-colors">
+        <div className="flex items-end gap-3 p-4 rounded-xl border-2 border-zinc-700 bg-zinc-900 focus-within:border-blue-500 transition-colors">
           {/* Attachment Button */}
-          <button className="p-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
-            <Paperclip className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
+          <button className="p-2 rounded-lg hover:bg-zinc-800 transition-colors">
+            <Paperclip className="w-5 h-5 text-zinc-400" />
           </button>
 
           {/* Text Input */}
@@ -83,7 +83,7 @@ const ChatInput = ({
             placeholder="Ask anything..."
             disabled={isLoading}
             rows={1}
-            className="flex-1 bg-transparent resize-none outline-none text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 dark:placeholder-zinc-500 max-h-32"
+            className="flex-1 bg-transparent resize-none outline-none text-zinc-100 placeholder-zinc-500 max-h-32"
           />
 
           {/* Send Button */}
@@ -94,7 +94,7 @@ const ChatInput = ({
               p-3 rounded-xl transition-all duration-200
               ${
                 input.trim() && !isLoading
-                  ? "bg-purple-500 hover:bg-purple-600 text-white hover:scale-105"
+                  ? "bg-blue-500 hover:bg-blue-600 text-white hover:scale-105"
                   : "bg-zinc-300 dark:bg-zinc-700 text-zinc-500 cursor-not-allowed"
               }
             `}
@@ -110,7 +110,7 @@ const ChatInput = ({
         {/* Smart Suggestions */}
         <div className="mt-3 flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
           <span>💡 Try asking:</span>
-          <button className="hover:text-purple-500 transition-colors">
+          <button className="hover:text-zinc-100 transition-colors">
             "Summarize my documents"
           </button>
         </div>
